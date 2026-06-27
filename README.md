@@ -1,4 +1,4 @@
-# 🔑 How Passkeys Work — a step-by-step, library-free demo
+# 🔑 How Passkeys Work: a step-by-step, library-free demo
 
 A teaching tool for understanding **passkeys / WebAuthn** from the bytes up. Every
 payload that crosses between the browser, the authenticator (Touch ID / Windows

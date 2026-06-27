@@ -1,5 +1,5 @@
 {
-  "name": "passkey-steps",
+  "name": "passkey-from-scratch",
   "version": "1.0.0",
   "description": "A library-free, step-by-step teaching demo of how passkeys (WebAuthn) work. Every payload that crosses the wire is shown and explained.",
   "type": "module",
