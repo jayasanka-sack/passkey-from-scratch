@@ -11,6 +11,10 @@ field. Click the buttons in order and watch what happens.
 > can read exactly what a library would otherwise hide. The frontend uses the
 > browser's *native* `navigator.credentials` API (a browser built-in, not a
 > library) and vanilla JS.
+<img width="1797" height="613" alt="image" src="https://github.com/user-attachments/assets/ae6fa7ba-a448-41e3-ab26-af267d00ffb3" />
+
+<img width="1797" height="1033" alt="image" src="https://github.com/user-attachments/assets/6cf357c5-3be6-4a55-b66a-31c0d6431569" />
+
 
 ## Run it
 
