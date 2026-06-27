@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Passkeys Work — Step by Step</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🔑 How Passkeys Work</h1>
+    <p class="subtitle">
+      A library-free, step-by-step walkthrough of WebAuthn. Click each step in order and
+      watch the payloads that move between the <strong>browser</strong>, the
+      <strong>authenticator</strong> (Touch&nbsp;ID / Windows&nbsp;Hello), and the
+      <strong>server</strong>.
+    </p>
+    <div class="controls">
+      <label>Username:
+        <input id="username" type="text" value="alice" autocomplete="off" />
+      </label>
+      <button id="reset" class="ghost">Reset database</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ REGISTER ============ -->
+    <section class="flow" id="register">
+      <h2>① Register a passkey</h2>
+      <p class="flow-desc">Create a new key pair. The private key stays on the device; the server stores only the public key.</p>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 1</span>
+          <button data-step="reg1">Request challenge from server</button>
+          <span class="arrow">browser → server → browser</span>
+        </div>
+        <div class="step-body" id="out-reg1"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 2</span>
+          <button data-step="reg2" disabled>Call navigator.credentials.create()</button>
+          <span class="arrow">browser ↔ authenticator</span>
+        </div>
+        <div class="step-body" id="out-reg2"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 3</span>
+          <button data-step="reg3" disabled>Send credential to server (store it)</button>
+          <span class="arrow">browser → server</span>
+        </div>
+        <div class="step-body" id="out-reg3"></div>
+      </div>
+    </section>
+
+    <!-- ============ SIGN IN ============ -->
+    <section class="flow" id="login">
+      <h2>② Sign in with a passkey</h2>
+      <p class="flow-desc">Prove ownership of the private key by signing a fresh challenge. The server verifies it with the stored public key.</p>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 4</span>
+          <button data-step="log1">Request challenge from server</button>
+          <span class="arrow">browser → server → browser</span>
+        </div>
+        <div class="step-body" id="out-log1"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 5</span>
+          <button data-step="log2" disabled>Call navigator.credentials.get()</button>
+          <span class="arrow">browser ↔ authenticator</span>
+        </div>
+        <div class="step-body" id="out-log2"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">Step 6</span>
+          <button data-step="log3" disabled>Send assertion to server (verify it)</button>
+          <span class="arrow">browser → server</span>
+        </div>
+        <div class="step-body" id="out-log3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Everything here is hand-rolled with Node built-ins and the browser's native WebAuthn API — no WebAuthn libraries. Read the source to see exactly what each byte means.</p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
